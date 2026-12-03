@@ -1,0 +1,61 @@
+import streamlit as st
+
+daftar_barang = {
+    "1": ("Kopi Susu", 12000),
+    "2": ("Roti Bakar", 15000),
+    "3": ("Air Mineral", 5000),
+    "4": ("Nasi Goreng", 18000),
+}
+
+keranjang = []
+
+print("=== APLIKASI KASIR SEDERHANA ===")
+for kode, (nama, harga) in daftar_barang.items():
+    print(f"{kode}. {nama} - Rp{harga:,}")
+
+while True:
+    kode = input("\nMasukkan kode barang (atau ketik 'selesai'): ").strip().lower()
+    if kode == "selesai":
+        break
+    if kode not in daftar_barang:
+        print("Kode barang tidak ditemukan.")
+        continue
+
+    try:
+        qty = int(input("Jumlah beli: "))
+        if qty <= 0:
+            print("Jumlah harus lebih dari 0.")
+            continue
+    except ValueError:
+        print("Masukkan angka yang valid.")
+        continue
+
+    nama, harga = daftar_barang[kode]
+    subtotal = harga * qty
+    keranjang.append((nama, harga, qty, subtotal))
+    print(f"Ditambahkan: {nama} x{qty} = Rp{subtotal:,}")
+
+if not keranjang:
+    print("\nTidak ada barang yang dibeli.")
+else:
+    total = sum(item[3] for item in keranjang)
+    print("\n========== STRUK BELANJA ==========")
+    for nama, harga, qty, subtotal in keranjang:
+        print(f"{nama} ({qty} x Rp{harga:,}) = Rp{subtotal:,}")
+    print("-----------------------------------")
+    print(f"Total Bayar : Rp{total:,}")
+
+    while True:
+        try:
+            bayar = int(input("Uang Bayar  : Rp"))
+            if bayar < total:
+                print("Uang bayar kurang.")
+                continue
+            break
+        except ValueError:
+            print("Masukkan nominal angka yang valid.")
+
+    kembalian = bayar - total
+    print(f"Kembalian   : Rp{kembalian:,}")
+    print("===================================")
+    print("Terima kasih telah berbelanja!")
