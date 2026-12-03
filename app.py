@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("🛒 APLIKASI KASIR CAFE AZIZE ☕")
+st.title("🛒 cafe Azize food ☕ ")
 
 daftar_barang = {
     "Kopi Susu": 12000,
@@ -8,7 +8,7 @@ daftar_barang = {
     "Air Mineral": 5000,
     "Nasi Goreng": 18000,
     "Seblak": 10000,
-    "americano": 12000,
+    "Americano": 12000,
 }
 
 # Pilih barang
